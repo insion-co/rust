@@ -28,6 +28,36 @@ impl InsionClient {
     /// # Returns
     ///
     /// JSON response from the API
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use insion::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         token: Some("<token>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = InsionClient::new(config).expect("Failed to build client");
+    ///     client
+    ///         .moderate_a_record(
+    ///             &ModerateRequest {
+    ///                 client_id: "clientId".to_string(),
+    ///                 name: "name".to_string(),
+    ///                 entity: "entity".to_string(),
+    ///                 content: Content::String("content".to_string()),
+    ///                 client_url: None,
+    ///                 metadata: None,
+    ///                 user: None,
+    ///                 passthrough: None,
+    ///             },
+    ///             None,
+    ///         )
+    ///         .await;
+    /// }
+    /// ```
     pub async fn moderate_a_record(
         &self,
         request: &ModerateRequest,
@@ -53,6 +83,35 @@ impl InsionClient {
     /// # Returns
     ///
     /// JSON response from the API
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use insion::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         token: Some("<token>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = InsionClient::new(config).expect("Failed to build client");
+    ///     client
+    ///         .ingest_a_record(
+    ///             &IngestRecordRequest(RecordInput {
+    ///                 client_id: "clientId".to_string(),
+    ///                 client_url: None,
+    ///                 name: "name".to_string(),
+    ///                 entity: "entity".to_string(),
+    ///                 content: Content::String("content".to_string()),
+    ///                 metadata: None,
+    ///                 user: None,
+    ///             }),
+    ///             None,
+    ///         )
+    ///         .await;
+    /// }
+    /// ```
     pub async fn ingest_a_record(
         &self,
         request: &IngestRecordRequest,
@@ -78,6 +137,29 @@ impl InsionClient {
     /// # Returns
     ///
     /// JSON response from the API
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use insion::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         token: Some("<token>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = InsionClient::new(config).expect("Failed to build client");
+    ///     client
+    ///         .delete_a_record(
+    ///             &DeleteAPIV1IngestRequest {
+    ///                 client_id: "clientId".to_string(),
+    ///             },
+    ///             None,
+    ///         )
+    ///         .await;
+    /// }
+    /// ```
     pub async fn delete_a_record(
         &self,
         request: &DeleteApiV1IngestRequest,
@@ -103,6 +185,30 @@ impl InsionClient {
     /// # Returns
     ///
     /// JSON response from the API
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use insion::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         token: Some("<token>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = InsionClient::new(config).expect("Failed to build client");
+    ///     client
+    ///         .ingest_a_user(
+    ///             &UserInput {
+    ///                 client_id: "clientId".to_string(),
+    ///                 ..Default::default()
+    ///             },
+    ///             None,
+    ///         )
+    ///         .await;
+    /// }
+    /// ```
     pub async fn ingest_a_user(
         &self,
         request: &UserInput,
@@ -135,6 +241,29 @@ impl InsionClient {
     /// # Returns
     ///
     /// JSON response from the API
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use insion::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         token: Some("<token>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = InsionClient::new(config).expect("Failed to build client");
+    ///     client
+    ///         .list_records(
+    ///             &ListRecordsQueryRequest {
+    ///                 ..Default::default()
+    ///             },
+    ///             None,
+    ///         )
+    ///         .await;
+    /// }
+    /// ```
     pub async fn list_records(
         &self,
         request: &ListRecordsQueryRequest,
@@ -169,6 +298,24 @@ impl InsionClient {
     /// # Returns
     ///
     /// JSON response from the API
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use insion::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         token: Some("<token>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = InsionClient::new(config).expect("Failed to build client");
+    ///     client
+    ///         .retrieve_a_record(&"recordId".to_string(), None)
+    ///         .await;
+    /// }
+    /// ```
     pub async fn retrieve_a_record(
         &self,
         record_id: &str,
@@ -201,6 +348,29 @@ impl InsionClient {
     /// # Returns
     ///
     /// JSON response from the API
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use insion::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         token: Some("<token>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = InsionClient::new(config).expect("Failed to build client");
+    ///     client
+    ///         .list_users(
+    ///             &ListUsersQueryRequest {
+    ///                 ..Default::default()
+    ///             },
+    ///             None,
+    ///         )
+    ///         .await;
+    /// }
+    /// ```
     pub async fn list_users(
         &self,
         request: &ListUsersQueryRequest,
@@ -235,6 +405,22 @@ impl InsionClient {
     /// # Returns
     ///
     /// JSON response from the API
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use insion::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         token: Some("<token>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = InsionClient::new(config).expect("Failed to build client");
+    ///     client.retrieve_a_user(&"userId".to_string(), None).await;
+    /// }
+    /// ```
     pub async fn retrieve_a_user(
         &self,
         user_id: &str,
@@ -261,6 +447,30 @@ impl InsionClient {
     /// # Returns
     ///
     /// JSON response from the API
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use insion::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         token: Some("<token>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = InsionClient::new(config).expect("Failed to build client");
+    ///     client
+    ///         .create_an_appeal(
+    ///             &"userId".to_string(),
+    ///             &PostAPIV1UsersUserIDCreateAppealRequest {
+    ///                 text: "text".to_string(),
+    ///             },
+    ///             None,
+    ///         )
+    ///         .await;
+    /// }
+    /// ```
     pub async fn create_an_appeal(
         &self,
         user_id: &str,

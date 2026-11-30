@@ -1,6 +1,6 @@
 [package]
 name = "insion"
-version = "1.0.4"
+version = "1.1.0"
 edition = "2021"
 description = "Official Rust SDK for the Insion Content Moderation API"
 license = "MIT"
@@ -11,14 +11,19 @@ documentation = "https://docs.rs/insion"
 doctest = false
 
 [dependencies]
+base64 = "0.22"
 bytes = "1.0"
 chrono = { version = "0.4", features = ["serde"] }
 futures = "0.3"
+hmac = "0.12"
 reqwest = { version = "0.12", features = ["json", "stream", "gzip", "rustls-tls"], default-features = false }
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
+sha1 = "0.10"
+sha2 = "0.10"
 thiserror = "1.0"
 tokio = { version = "1.0", features = ["full"] }
+url = "2.5"
 
 [dev-dependencies]
 tokio-test = "0.4"

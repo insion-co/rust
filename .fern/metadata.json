@@ -1,11 +1,11 @@
 {
   "cliVersion": "5.85.0",
   "generatorName": "fernapi/fern-rust-sdk",
-  "generatorVersion": "0.42.2",
+  "generatorVersion": "0.48.0",
   "generatorConfig": {
     "clientClassName": "InsionClient",
     "crateName": "insion",
-    "crateVersion": "1.0.4",
+    "crateVersion": "1.1.0",
     "packageDescription": "Official Rust SDK for the Insion Content Moderation API",
     "packageLicense": "MIT",
     "packageRepository": "https://github.com/insion-co/rust",
@@ -19,8 +19,8 @@
       }
     }
   },
-  "originGitCommit": "63a7eb88bbce4968dc6d66ccc0f8bcc13f91ec39",
+  "originGitCommit": "aba630548296fa63a53eb529038242f10b1e92e2",
   "originGitCommitIsDirty": true,
   "invokedBy": "manual",
-  "requestedVersion": "1.0.4"
+  "requestedVersion": "1.1.0"
 }
